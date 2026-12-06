@@ -61,33 +61,40 @@ canvas {
 }
 
 .controls {
-  position: absolute;
-  bottom: 55px;
+  position: fixed;
+  bottom: calc(75px + env(safe-area-inset-bottom, 0px));
   left: 0;
   width: 100%;
   display: flex;
   justify-content: space-between;
   padding: 0 22px;
   pointer-events: none;
-  z-index: 1000;
+  z-index: 99999;
+  box-sizing: border-box;
 }
 
 .control {
   pointer-events: auto;
   position: relative;
-  z-index: 1001;
+  z-index: 100000;
   width: 65px;
   height: 65px;
+  min-width: 65px;
+  min-height: 65px;
   border-radius: 50%;
-  border: 2px solid white;
-  background: rgba(255, 255, 255, 0.85);
-  color: #333;
+  border: 2px solid #ffffff;
+  background: #ffffff;
+  color: #333333;
   font-size: 32px;
   font-weight: bold;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+  opacity: 1;
+  visibility: visible;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .control:active {
